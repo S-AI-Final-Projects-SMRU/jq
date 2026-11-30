@@ -11,12 +11,15 @@
 
 [5ce422f9-7a4b-4f44-ad29-49c67cb32d2c]
 description = "single bit one to decimal"
+comment = "Smallest valid input: to_decimal(2) runs reduce once (0 * 2 + 1 = 1) and to_base(10) emits one digit. Covered; not excluded."
 
 [0cc3fea8-bb79-46ac-a2ab-5a2c93051033]
 description = "binary to single decimal"
+comment = "Checks positional weighting: reduce folds [1,0,1] as ((1*2)+0)*2+1 = 5, then to_base(10) gives [5]. Covered; not excluded."
 
 [f12db0f9-0d3d-42c2-b3ba-e38cb375a2b8]
 description = "single decimal to binary"
+comment = "Checks digit order in to_base: 5 % 2 digits are prepended with [$digit] + .digits, giving [1,0,1] not [1,0,1] reversed. Covered; not excluded."
 
 [2c45cf54-6da3-4748-9733-5a3c765d925b]
 description = "binary to multiple decimal"
