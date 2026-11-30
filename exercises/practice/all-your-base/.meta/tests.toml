@@ -17,10 +17,7 @@ comment = "Smallest valid input: to_decimal(2) runs reduce once (0 * 2 + 1 = 1) 
 description = "binary to single decimal"
 comment = "Checks positional weighting: reduce folds [1,0,1] as ((1*2)+0)*2+1 = 5, then to_base(10) gives [5]. Covered; not excluded."
 
-[f12db0f9-0d3d-42c2-b3ba-e38cb375a2b8]
-description = "single decimal to binary"
-comment = "Checks digit order in to_base: 5 % 2 digits are prepended with [$digit] + .digits, giving [1,0,1] not [1,0,1] reversed. Covered; not excluded."
-
+| f12db0f9 | single decimal to binary | base 10 `[5]` → base 2 `[1,0,1]` | `%` and `[$digit] + .digits` in `to_base`; palindrome output, so digit order is checked by 65ddb8b4 (42 → `[1,0,1,0,1,0]`) |
 [2c45cf54-6da3-4748-9733-5a3c765d925b]
 description = "binary to multiple decimal"
 
