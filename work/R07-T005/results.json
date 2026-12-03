@@ -1,0 +1,229 @@
+{
+  "task": "R07-T005",
+  "tool_versions": {
+    "python": "3.15.2",
+    "jq": "jq-1.8.2",
+    "bash": "5.3.20(1)-release",
+    "bats": "Bats 1.14.0",
+    "ggrep": "ggrep (GNU grep) 3.12",
+    "machine": "Darwin 27.2.0 arm64"
+  },
+  "tests_toml": {
+    "entries": 18,
+    "enabled": 15
+  },
+  "comment": "# Cost of the three guards below (n = length of .digits, k = .span):\n#   assert itself is O(1): it evaluates cond once and passes . through\n#   unchanged (or halts with msg). Its cost is the cost of cond:\n#     .span >= 0                      O(1)\n#     .span <= (.digits | length)     O(n)  jq walks the string to count code points\n#     .digits | test(\"^\\\\d*$\")        O(n)  one regex scan\n#   So validation is O(n) and runs once, before any product is computed.\n# Invariant after the guards: 0 <= k <= n and every character matches \\d.\n#   For ASCII digits (every test input) tonumber cannot fail and\n#   range(n - k + 1) yields at least one window. (\\d also matches other\n#   Unicode digits such as Arabic-Indic U+0661; tonumber then fails. No\n#   test covers that.)\n# The main work after the guards is (n - k + 1) windows x k multiplications,\n#   O((n - k + 1) * k), which is larger than validation whenever k > 1.\n# Measurements: docs/maintenance/largest-series-product.md",
+  "executed_cases": 15,
+  "passed_cases": 15,
+  "cases": [
+    {
+      "name": "finds the largest product if span equals length",
+      "passed": true
+    },
+    {
+      "name": "can find the largest product of 2 with numbers in order",
+      "passed": true
+    },
+    {
+      "name": "can find the largest product of 2",
+      "passed": true
+    },
+    {
+      "name": "can find the largest product of 3 with numbers in order",
+      "passed": true
+    },
+    {
+      "name": "can find the largest product of 3",
+      "passed": true
+    },
+    {
+      "name": "can find the largest product of 5 with numbers in order",
+      "passed": true
+    },
+    {
+      "name": "can get the largest product of a big number",
+      "passed": true
+    },
+    {
+      "name": "reports zero if the only digits are zero",
+      "passed": true
+    },
+    {
+      "name": "reports zero if all spans include zero",
+      "passed": true
+    },
+    {
+      "name": "rejects span longer than string length",
+      "passed": true
+    },
+    {
+      "name": "reports 1 for empty string and empty product (0 span)",
+      "passed": true
+    },
+    {
+      "name": "reports 1 for nonempty string and empty product (0 span)",
+      "passed": true
+    },
+    {
+      "name": "rejects empty string and nonzero span",
+      "passed": true
+    },
+    {
+      "name": "rejects invalid character in digits",
+      "passed": true
+    },
+    {
+      "name": "rejects negative span",
+      "passed": true
+    }
+  ],
+  "input_size": "n = number of characters in .digits; k = .span = 13",
+  "repetitions": 7,
+  "measurements": [
+    {
+      "n": 1000,
+      "k": 13,
+      "seed": 5,
+      "sha256": "5850b4dac23464ceb10e4e6575f798ead20f463b0377d5b63e510e14adf9d746",
+      "expected": 15237476352,
+      "actual": "15237476352",
+      "operations": {
+        "windows": 988,
+        "multiplications": 12844
+      },
+      "runs_ms": {
+        "startup": [
+          5.5,
+          5.22,
+          5.16,
+          4.9,
+          5.15,
+          4.98,
+          5.23
+        ],
+        "guards": [
+          5.56,
+          5.8,
+          5.35,
+          5.31,
+          5.33,
+          5.11,
+          6.97
+        ],
+        "full": [
+          8.93,
+          8.98,
+          8.87,
+          8.9,
+          8.95,
+          10.2,
+          8.97
+        ]
+      },
+      "median_ms": {
+        "startup": 5.16,
+        "guards": 5.35,
+        "full": 8.95
+      },
+      "validation_ms": 0.19,
+      "main_work_ms": 3.6
+    },
+    {
+      "n": 10000,
+      "k": 13,
+      "seed": 5,
+      "sha256": "30a788a0a22a68a1e02d32335ae5fb1efce4edd4dce27cf812ab209ea1e1a7fd",
+      "expected": 105345515520,
+      "actual": "105345515520",
+      "operations": {
+        "windows": 9988,
+        "multiplications": 129844
+      },
+      "runs_ms": {
+        "startup": [
+          5.55,
+          5.95,
+          5.38,
+          5.47,
+          5.37,
+          5.61,
+          5.45
+        ],
+        "guards": [
+          5.64,
+          5.49,
+          5.6,
+          5.29,
+          5.36,
+          5.79,
+          5.67
+        ],
+        "full": [
+          40.28,
+          39.42,
+          39.12,
+          39.12,
+          39.86,
+          41.21,
+          39.65
+        ]
+      },
+      "median_ms": {
+        "startup": 5.47,
+        "guards": 5.6,
+        "full": 39.65
+      },
+      "validation_ms": 0.13,
+      "main_work_ms": 34.05
+    },
+    {
+      "n": 100000,
+      "k": 13,
+      "seed": 5,
+      "sha256": "025dc10b0fb0691219f8a42b4403d0cf1ced41de4e7e3bd1e8155e55686de219",
+      "expected": 342843217920,
+      "actual": "342843217920",
+      "operations": {
+        "windows": 99988,
+        "multiplications": 1299844
+      },
+      "runs_ms": {
+        "startup": [
+          7.54,
+          7.54,
+          7.95,
+          7.52,
+          7.52,
+          7.54,
+          7.46
+        ],
+        "guards": [
+          7.67,
+          7.35,
+          7.58,
+          7.53,
+          7.39,
+          7.43,
+          7.55
+        ],
+        "full": [
+          353.25,
+          356.18,
+          352.31,
+          353.52,
+          351.93,
+          353.22,
+          352.87
+        ]
+      },
+      "median_ms": {
+        "startup": 7.54,
+        "guards": 7.53,
+        "full": 353.22
+      },
+      "validation_ms": -0.01,
+      "main_work_ms": 345.69
+    }
+  ],
+  "failures": []
+}
