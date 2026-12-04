@@ -1,0 +1,188 @@
+{
+  "task": "R07-T006",
+  "tool_versions": {
+    "python": "3.15.2",
+    "jq": "jq-1.8.2",
+    "bash": "5.3.20(1)-release",
+    "bats": "Bats 1.14.0",
+    "ggrep": "ggrep (GNU grep) 3.12",
+    "machine": "Darwin 27.2.0 arm64"
+  },
+  "tests_toml": {
+    "entries": 5,
+    "enabled": 5
+  },
+  "approaches": {
+    "reference": "reduce over characters into {A,C,G,T}; has() rejects other characters",
+    "alternative": "test('^[ACGT]*$') once, then indices(letter) | length for each letter"
+  },
+  "executed_cases": 5,
+  "reference_cases": [
+    {
+      "name": "empty strand",
+      "passed": true
+    },
+    {
+      "name": "can count one nucleotide in single-character input",
+      "passed": true
+    },
+    {
+      "name": "strand with repeated nucleotide",
+      "passed": true
+    },
+    {
+      "name": "strand with multiple nucleotides",
+      "passed": true
+    },
+    {
+      "name": "strand with invalid nucleotides",
+      "passed": true
+    }
+  ],
+  "alternative_cases": [
+    {
+      "name": "empty strand",
+      "passed": true
+    },
+    {
+      "name": "can count one nucleotide in single-character input",
+      "passed": true
+    },
+    {
+      "name": "strand with repeated nucleotide",
+      "passed": true
+    },
+    {
+      "name": "strand with multiple nucleotides",
+      "passed": true
+    },
+    {
+      "name": "strand with invalid nucleotides",
+      "passed": true
+    }
+  ],
+  "extra_inputs": [
+    {
+      "strand": "GATTACA",
+      "reference": {
+        "exit": 0,
+        "stdout": "{\"A\":3,\"C\":1,\"G\":1,\"T\":2}",
+        "stderr": ""
+      },
+      "alternative": {
+        "exit": 0,
+        "stdout": "{\"A\":3,\"C\":1,\"G\":1,\"T\":2}",
+        "stderr": ""
+      }
+    },
+    {
+      "strand": "AAAAAAAAAX",
+      "reference": {
+        "exit": 5,
+        "stdout": "",
+        "stderr": "Invalid nucleotide in strand"
+      },
+      "alternative": {
+        "exit": 5,
+        "stdout": "",
+        "stderr": "Invalid nucleotide in strand"
+      }
+    },
+    {
+      "strand": "gattaca",
+      "reference": {
+        "exit": 5,
+        "stdout": "",
+        "stderr": "Invalid nucleotide in strand"
+      },
+      "alternative": {
+        "exit": 5,
+        "stdout": "",
+        "stderr": "Invalid nucleotide in strand"
+      }
+    },
+    {
+      "strand": "ACGU",
+      "reference": {
+        "exit": 5,
+        "stdout": "",
+        "stderr": "Invalid nucleotide in strand"
+      },
+      "alternative": {
+        "exit": 5,
+        "stdout": "",
+        "stderr": "Invalid nucleotide in strand"
+      }
+    },
+    {
+      "strand": "TTTT",
+      "reference": {
+        "exit": 0,
+        "stdout": "{\"A\":0,\"C\":0,\"G\":0,\"T\":4}",
+        "stderr": ""
+      },
+      "alternative": {
+        "exit": 0,
+        "stdout": "{\"A\":0,\"C\":0,\"G\":0,\"T\":4}",
+        "stderr": ""
+      }
+    }
+  ],
+  "measurements": {
+    "n": 1000000,
+    "seed": 6,
+    "repetitions": 5,
+    "baseline_peak_rss_mb": 5.2,
+    "valid": {
+      "reference": {
+        "runs_ms": [
+          1811.2,
+          1800.6,
+          1809.3,
+          1812.1,
+          1819.5
+        ],
+        "median_ms": 1811.2,
+        "peak_rss_mb": 149.3
+      },
+      "alternative": {
+        "runs_ms": [
+          39.6,
+          37.3,
+          38.1,
+          41.0,
+          36.1
+        ],
+        "median_ms": 38.1,
+        "peak_rss_mb": 70.1
+      },
+      "reference_over_alternative": 47.5
+    },
+    "invalid_at_end": {
+      "reference": {
+        "runs_ms": [
+          1830.7,
+          1816.0,
+          1831.7,
+          1821.3,
+          1833.1
+        ],
+        "median_ms": 1830.7,
+        "peak_rss_mb": 149.3
+      },
+      "alternative": {
+        "runs_ms": [
+          12.4,
+          11.9,
+          12.1,
+          12.3,
+          12.0
+        ],
+        "median_ms": 12.1,
+        "peak_rss_mb": 38.8
+      },
+      "reference_over_alternative": 151.3
+    }
+  },
+  "failures": []
+}
