@@ -1,0 +1,49 @@
+{
+  "task": "R07-T003",
+  "tool_versions": {
+    "python": "3.15.2",
+    "jq": "jq-1.8.2",
+    "bash": "5.3.20(1)-release",
+    "bats": "Bats 1.14.0",
+    "ggrep": "ggrep (GNU grep) 3.12"
+  },
+  "mutation": {
+    "original": "map(.[$offset * 2:$offset * 2 + 2])",
+    "mutant": "map(.[$offset:$offset + 2])",
+    "assumption": "each student owns 1 column per row instead of 2"
+  },
+  "executed_cases": 17,
+  "original_passed": 17,
+  "mutant_failed_cases": [
+    "partial garden:garden with two students",
+    "partial garden:multiple students for the same garden with three students:second student's garden",
+    "partial garden:multiple students for the same garden with three students:third student's garden",
+    "full garden:for Bob, second student's garden",
+    "full garden:for Charlie",
+    "full garden:for David",
+    "full garden:for Eve",
+    "full garden:for Fred",
+    "full garden:for Ginny",
+    "full garden:for Harriet",
+    "full garden:for Ileana",
+    "full garden:for Joseph",
+    "full garden:for Kincaid, second to last student's garden",
+    "full garden:for Larry, last student's garden"
+  ],
+  "mutant_survived_named_cases": [
+    "partial garden:garden with single student",
+    "partial garden:different garden with single student"
+  ],
+  "smallest_rejecting_input": {
+    "test": "partial garden:garden with two students",
+    "uuid": "c376fcc8-349c-446c-94b0-903947315757",
+    "input": {
+      "diagram": "VVCG\nVVRC",
+      "student": "Bob"
+    },
+    "expected": "[\"clover\",\"grass\",\"radishes\",\"clover\"]",
+    "original_actual": "[\"clover\",\"grass\",\"radishes\",\"clover\"]",
+    "mutant_actual": "[\"violets\",\"clover\",\"violets\",\"radishes\"]"
+  },
+  "failures": []
+}
