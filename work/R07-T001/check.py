@@ -106,8 +106,13 @@ def main():
         check((EXERCISE / rel).is_file(), f"config.json path exists: {rel}")
 
     # ---- tests.toml --------------------------------------------------------
-    with open(EXERCISE / ".meta/tests.toml", "rb") as f:
-        toml = tomllib.load(f)  # raises (and the check fails) if TOML is broken
+    try:
+        with open(EXERCISE / ".meta/tests.toml", "rb") as f:
+            toml = tomllib.load(f)
+    except tomllib.TOMLDecodeError as e:
+        check(False, f"tests.toml parses as TOML ({e})")
+        return finish(versions, {}, [])
+    check(True, "tests.toml parses as TOML")
     included = [u for u, c in toml.items() if c.get("include", True)]
     excluded = [u for u, c in toml.items() if not c.get("include", True)]
     counts = {"included": len(included), "excluded": len(excluded)}
