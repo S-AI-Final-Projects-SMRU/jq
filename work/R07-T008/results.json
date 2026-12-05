@@ -1,0 +1,155 @@
+{
+  "task": "R07-T008",
+  "tool_versions": {
+    "python": "3.15.2",
+    "jq": "jq-1.8.2",
+    "bash": "5.3.20(1)-release",
+    "bats": "Bats 1.14.0",
+    "ggrep": "ggrep (GNU grep) 3.12"
+  },
+  "real_config": {
+    "files": {
+      "solution": [
+        "pascals-triangle.jq"
+      ],
+      "test": [
+        "test-pascals-triangle.bats"
+      ],
+      "example": [
+        ".meta/example.jq"
+      ],
+      "invalidator": [
+        "bats-extra.bash",
+        "bats-jq.bash"
+      ]
+    },
+    "checker_exit": 0,
+    "report": {
+      "ok": true,
+      "files": [
+        {
+          "role": "solution",
+          "path": "pascals-triangle.jq",
+          "ok": true
+        },
+        {
+          "role": "test",
+          "path": "test-pascals-triangle.bats",
+          "ok": true
+        },
+        {
+          "role": "example",
+          "path": ".meta/example.jq",
+          "ok": true
+        },
+        {
+          "role": "invalidator",
+          "path": "bats-extra.bash",
+          "ok": true
+        },
+        {
+          "role": "invalidator",
+          "path": "bats-jq.bash",
+          "ok": true
+        }
+      ],
+      "problems": []
+    }
+  },
+  "executed_cases": 8,
+  "passed_cases": 8,
+  "cases": [
+    {
+      "name": "zero rows",
+      "passed": true
+    },
+    {
+      "name": "single row",
+      "passed": true
+    },
+    {
+      "name": "two rows",
+      "passed": true
+    },
+    {
+      "name": "three rows",
+      "passed": true
+    },
+    {
+      "name": "four rows",
+      "passed": true
+    },
+    {
+      "name": "five rows",
+      "passed": true
+    },
+    {
+      "name": "six rows",
+      "passed": true
+    },
+    {
+      "name": "ten rows",
+      "passed": true
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "missing-reference",
+      "expected": [
+        "missing-file",
+        "example",
+        ".meta/example.jq"
+      ],
+      "checker_exit": 1,
+      "checker_problems": [
+        {
+          "code": "missing-file",
+          "role": "example",
+          "path": ".meta/example.jq",
+          "detail": "pascals-triangle/.meta/example.jq does not exist"
+        }
+      ],
+      "validate_one_exercise_exit": 1,
+      "validate_one_exercise_last_line": "Missing solution file for pascals-triangle"
+    },
+    {
+      "fixture": "missing-test",
+      "expected": [
+        "missing-file",
+        "test",
+        "test-pascals-triangle.bats"
+      ],
+      "checker_exit": 1,
+      "checker_problems": [
+        {
+          "code": "missing-file",
+          "role": "test",
+          "path": "test-pascals-triangle.bats",
+          "detail": "pascals-triangle/test-pascals-triangle.bats does not exist"
+        }
+      ],
+      "validate_one_exercise_exit": 1,
+      "validate_one_exercise_last_line": "Missing tests file for pascals-triangle"
+    },
+    {
+      "fixture": "outside-exercise",
+      "expected": [
+        "outside-exercise",
+        "example",
+        "../hello-world/hello-world.jq"
+      ],
+      "checker_exit": 1,
+      "checker_problems": [
+        {
+          "code": "outside-exercise",
+          "role": "example",
+          "path": "../hello-world/hello-world.jq",
+          "detail": "path contains a `..` component"
+        }
+      ],
+      "validate_one_exercise_exit": 0,
+      "validate_one_exercise_last_line": "ok 8 ten rows"
+    }
+  ],
+  "failures": []
+}
