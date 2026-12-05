@@ -1,0 +1,79 @@
+{
+  "task": "R07-T001",
+  "tool_versions": {
+    "jq": "jq-1.8.2",
+    "bash": "5.3.20(1)-release",
+    "bats": "Bats 1.14.0",
+    "ggrep": "ggrep (GNU grep) 3.12",
+    "python": "3.15.2"
+  },
+  "toml_counts_before_and_after": {
+    "before": {
+      "included": 21,
+      "excluded": 0
+    },
+    "after": {
+      "included": 21,
+      "excluded": 0
+    }
+  },
+  "executed_cases": 21,
+  "passed_cases": 21,
+  "selected_cases": [
+    {
+      "case": "single bit one to decimal",
+      "input": {
+        "inputBase": 2,
+        "digits": [
+          1
+        ],
+        "outputBase": 10
+      },
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ]
+    },
+    {
+      "case": "binary to single decimal",
+      "input": {
+        "inputBase": 2,
+        "digits": [
+          1,
+          0,
+          1
+        ],
+        "outputBase": 10
+      },
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ]
+    },
+    {
+      "case": "single decimal to binary",
+      "input": {
+        "inputBase": 10,
+        "digits": [
+          5
+        ],
+        "outputBase": 2
+      },
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "actual": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "failures": []
+}
