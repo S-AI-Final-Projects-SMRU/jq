@@ -1,0 +1,199 @@
+{
+  "task": "R07-T010",
+  "tool_versions": {
+    "python": "3.15.2",
+    "jq": "jq-1.8.2",
+    "bash": "5.3.20(1)-release",
+    "bats": "Bats 1.14.0",
+    "ggrep": "ggrep (GNU grep) 3.12"
+  },
+  "tests_toml": {
+    "entries": 10,
+    "enabled": 10
+  },
+  "issue_cases": {
+    "named": [
+      "Orange and orange and black",
+      "Blue and grey and brown"
+    ],
+    "empty_entry": ": ;",
+    "note": "the empty entry matches no test"
+  },
+  "executed_cases": 10,
+  "passed_cases": 10,
+  "cases": [
+    {
+      "name": "Orange and orange and black",
+      "passed": true
+    },
+    {
+      "name": "Blue and grey and brown",
+      "passed": true
+    },
+    {
+      "name": "Red and black and red",
+      "passed": true
+    },
+    {
+      "name": "Green and brown and orange",
+      "passed": true
+    },
+    {
+      "name": "Yellow and violet and yellow",
+      "passed": true
+    },
+    {
+      "name": "Blue and violet and blue",
+      "passed": true
+    },
+    {
+      "name": "Minimum possible value",
+      "passed": true
+    },
+    {
+      "name": "Maximum possible value",
+      "passed": true
+    },
+    {
+      "name": "First two colors make an invalid octal number",
+      "passed": true
+    },
+    {
+      "name": "Ignore extra colors",
+      "passed": true
+    }
+  ],
+  "worked_examples": [
+    {
+      "test": "Orange and orange and black",
+      "colors": [
+        "orange",
+        "orange",
+        "black"
+      ],
+      "expected": {
+        "value": 33,
+        "unit": "ohms"
+      },
+      "published": {
+        "value": 33,
+        "unit": "ohms"
+      },
+      "reference_output": "{\"value\":33,\"unit\":\"ohms\"}",
+      "number": 33
+    },
+    {
+      "test": "Blue and grey and brown",
+      "colors": [
+        "blue",
+        "grey",
+        "brown"
+      ],
+      "expected": {
+        "value": 680,
+        "unit": "ohms"
+      },
+      "published": {
+        "value": 680,
+        "unit": "ohms"
+      },
+      "reference_output": "{\"value\":680,\"unit\":\"ohms\"}",
+      "number": 680
+    }
+  ],
+  "decision_table": [
+    {
+      "if": "the number is 0",
+      "then": "`0 ohms` (no prefix)",
+      "covered_by": "Minimum possible value"
+    },
+    {
+      "if": "the number is not a multiple of 1000",
+      "then": "plain `ohms`",
+      "covered_by": "the two examples above"
+    },
+    {
+      "if": "the number is a multiple of 1000",
+      "then": "divide by 1000, add `kilo`",
+      "covered_by": "Red and black and red (2 kiloohms)"
+    },
+    {
+      "if": "it is also a multiple of 1000 after that",
+      "then": "divide again, add `mega`",
+      "covered_by": "Blue and violet and blue (67 megaohms)"
+    },
+    {
+      "if": "and once more",
+      "then": "divide again, add `giga`",
+      "covered_by": "Maximum possible value (99 gigaohms)"
+    },
+    {
+      "if": "the first digit is black (0)",
+      "then": "the first two digits are read as a decimal number, so black + grey is 8",
+      "covered_by": "First two colors make an invalid octal number"
+    },
+    {
+      "if": "there are more than three colors",
+      "then": "only the first three are used",
+      "covered_by": "Ignore extra colors"
+    }
+  ],
+  "micro_examples": [
+    {
+      "command": "jq -n '{value: 33, unit: \"ohms\"}'",
+      "published": "{\n  \"value\": 33,\n  \"unit\": \"ohms\"\n}",
+      "actual": "{\n  \"value\": 33,\n  \"unit\": \"ohms\"\n}"
+    },
+    {
+      "command": "jq -n '{unit: \"ohms\", value: 33}'",
+      "published": "{\n  \"unit\": \"ohms\",\n  \"value\": 33\n}",
+      "actual": "{\n  \"unit\": \"ohms\",\n  \"value\": 33\n}"
+    }
+  ],
+  "unspecified_inputs": [
+    {
+      "case": "unknown color",
+      "colors": [
+        "pink",
+        "orange",
+        "black"
+      ],
+      "exit": 5,
+      "stdout": "",
+      "stderr": "jq: error (at <stdin>:0): number (10) and null (null) cannot be multiplied"
+    },
+    {
+      "case": "wrong case",
+      "colors": [
+        "Orange",
+        "orange",
+        "black"
+      ],
+      "exit": 5,
+      "stdout": "",
+      "stderr": "jq: error (at <stdin>:0): number (10) and null (null) cannot be multiplied"
+    },
+    {
+      "case": "fewer than 3 colors",
+      "colors": [
+        "orange",
+        "orange"
+      ],
+      "exit": 5,
+      "stdout": "",
+      "stderr": "jq: error (at <stdin>:0): Cannot index object with null (null)"
+    },
+    {
+      "case": "6800 (not a multiple of 1000)",
+      "colors": [
+        "blue",
+        "grey",
+        "red"
+      ],
+      "exit": 0,
+      "stdout": "{\"value\":6800,\"unit\":\"ohms\"}",
+      "stderr": ""
+    }
+  ],
+  "failures": []
+}
