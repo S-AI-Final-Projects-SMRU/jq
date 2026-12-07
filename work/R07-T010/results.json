@@ -101,41 +101,147 @@
       "number": 680
     }
   ],
-  "decision_table": [
+  "requirements_table": [
     {
-      "if": "the number is 0",
-      "then": "`0 ohms` (no prefix)",
-      "covered_by": "Minimum possible value"
+      "test": "Minimum possible value",
+      "colors": [
+        "black",
+        "black",
+        "black"
+      ],
+      "number": 0,
+      "expected": {
+        "value": 0,
+        "unit": "ohms"
+      },
+      "reference_output": "{\"value\":0,\"unit\":\"ohms\"}"
     },
     {
-      "if": "the number is not a multiple of 1000",
-      "then": "plain `ohms`",
-      "covered_by": "the two examples above"
+      "test": "Orange and orange and black",
+      "colors": [
+        "orange",
+        "orange",
+        "black"
+      ],
+      "number": 33,
+      "expected": {
+        "value": 33,
+        "unit": "ohms"
+      },
+      "reference_output": "{\"value\":33,\"unit\":\"ohms\"}"
     },
     {
-      "if": "the number is a multiple of 1000",
-      "then": "divide by 1000, add `kilo`",
-      "covered_by": "Red and black and red (2 kiloohms)"
+      "test": "First two colors make an invalid octal number",
+      "colors": [
+        "black",
+        "grey",
+        "black"
+      ],
+      "number": 8,
+      "expected": {
+        "value": 8,
+        "unit": "ohms"
+      },
+      "reference_output": "{\"value\":8,\"unit\":\"ohms\"}"
     },
     {
-      "if": "it is also a multiple of 1000 after that",
-      "then": "divide again, add `mega`",
-      "covered_by": "Blue and violet and blue (67 megaohms)"
+      "test": "Blue and grey and brown",
+      "colors": [
+        "blue",
+        "grey",
+        "brown"
+      ],
+      "number": 680,
+      "expected": {
+        "value": 680,
+        "unit": "ohms"
+      },
+      "reference_output": "{\"value\":680,\"unit\":\"ohms\"}"
     },
     {
-      "if": "and once more",
-      "then": "divide again, add `giga`",
-      "covered_by": "Maximum possible value (99 gigaohms)"
+      "test": "Red and black and red",
+      "colors": [
+        "red",
+        "black",
+        "red"
+      ],
+      "number": 2000,
+      "expected": {
+        "value": 2,
+        "unit": "kiloohms"
+      },
+      "reference_output": "{\"value\":2,\"unit\":\"kiloohms\"}"
     },
     {
-      "if": "the first digit is black (0)",
-      "then": "the first two digits are read as a decimal number, so black + grey is 8",
-      "covered_by": "First two colors make an invalid octal number"
+      "test": "Green and brown and orange",
+      "colors": [
+        "green",
+        "brown",
+        "orange"
+      ],
+      "number": 51000,
+      "expected": {
+        "value": 51,
+        "unit": "kiloohms"
+      },
+      "reference_output": "{\"value\":51,\"unit\":\"kiloohms\"}"
     },
     {
-      "if": "there are more than three colors",
-      "then": "only the first three are used",
-      "covered_by": "Ignore extra colors"
+      "test": "Yellow and violet and yellow",
+      "colors": [
+        "yellow",
+        "violet",
+        "yellow"
+      ],
+      "number": 470000,
+      "expected": {
+        "value": 470,
+        "unit": "kiloohms"
+      },
+      "reference_output": "{\"value\":470,\"unit\":\"kiloohms\"}"
+    },
+    {
+      "test": "Ignore extra colors",
+      "colors": [
+        "blue",
+        "green",
+        "yellow",
+        "orange"
+      ],
+      "number": 650000,
+      "expected": {
+        "value": 650,
+        "unit": "kiloohms"
+      },
+      "reference_output": "{\"value\":650,\"unit\":\"kiloohms\"}"
+    },
+    {
+      "test": "Blue and violet and blue",
+      "colors": [
+        "blue",
+        "violet",
+        "blue"
+      ],
+      "number": 67000000,
+      "expected": {
+        "value": 67,
+        "unit": "megaohms"
+      },
+      "reference_output": "{\"value\":67,\"unit\":\"megaohms\"}"
+    },
+    {
+      "test": "Maximum possible value",
+      "colors": [
+        "white",
+        "white",
+        "white"
+      ],
+      "number": 99000000000,
+      "expected": {
+        "value": 99,
+        "unit": "gigaohms"
+      },
+      "reference_output": "{\"value\":99,\"unit\":\"gigaohms\"}"
     }
   ],
   "micro_examples": [
@@ -184,7 +290,7 @@
       "stderr": "jq: error (at <stdin>:0): Cannot index object with null (null)"
     },
     {
-      "case": "6800 (not a multiple of 1000)",
+      "case": "6800 (not a whole number of thousands)",
       "colors": [
         "blue",
         "grey",

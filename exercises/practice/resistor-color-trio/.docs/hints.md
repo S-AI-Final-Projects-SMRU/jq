@@ -17,27 +17,35 @@ first two digits.
 | Orange and orange and black | `["orange","orange","black"]` | 3, 3 → 33 | black = 0 → add no zeros | 33 | `{"value":33,"unit":"ohms"}` |
 | Blue and grey and brown | `["blue","grey","brown"]` | 6, 8 → 68 | brown = 1 → add one zero | 680 | `{"value":680,"unit":"ohms"}` |
 
-Why they come out like that:
+What the tests show:
 
 - **Orange and orange and black.** Black is 0, and "zero zeros" means the
   number stays 33. A black third band does not mean the result is 0.
 - **Blue and grey and brown.** The digits give 68. Brown is 1, so one zero is
-  added: 680. A metric prefix is only used when the number is a whole
-  multiple of 1000 (2000 becomes `2 kiloohms`, and 51000 becomes
-  `51 kiloohms`). 680 is not, so the unit stays `ohms`, not a fraction of a
-  kiloohm.
+  added: 680. In this test, as in the 33 ohms test, the answer stays in
+  `ohms`.
 
-## Decision table
+## What each test requires
 
-| If... | Then | Covered by test |
-|---|---|---|
-| the number is 0 | `0 ohms` (no prefix) | Minimum possible value |
-| the number is not a multiple of 1000 | plain `ohms` | the two examples above |
-| the number is a multiple of 1000 | divide by 1000, add `kilo` | Red and black and red (2 kiloohms) |
-| it is also a multiple of 1000 after that | divide again, add `mega` | Blue and violet and blue (67 megaohms) |
-| and once more | divide again, add `giga` | Maximum possible value (99 gigaohms) |
-| the first digit is black (0) | the first two digits are read as a decimal number, so black + grey is 8 | First two colors make an invalid octal number |
-| there are more than three colors | only the first three are used | Ignore extra colors |
+Every test in the exercise, with its number and the required output:
+
+| Test name | `colors` | Number | Output | Note |
+|---|---|---|---|---|
+| Minimum possible value | `["black","black","black"]` | 0 | `{"value":0,"unit":"ohms"}` | |
+| Orange and orange and black | `["orange","orange","black"]` | 33 | `{"value":33,"unit":"ohms"}` | |
+| First two colors make an invalid octal number | `["black","grey","black"]` | 8 | `{"value":8,"unit":"ohms"}` | first two digits 0 and 8 give 8 |
+| Blue and grey and brown | `["blue","grey","brown"]` | 680 | `{"value":680,"unit":"ohms"}` | |
+| Red and black and red | `["red","black","red"]` | 2000 | `{"value":2,"unit":"kiloohms"}` | 2000 is written as 2 kiloohms |
+| Green and brown and orange | `["green","brown","orange"]` | 51000 | `{"value":51,"unit":"kiloohms"}` | |
+| Yellow and violet and yellow | `["yellow","violet","yellow"]` | 470000 | `{"value":470,"unit":"kiloohms"}` | |
+| Ignore extra colors | `["blue","green","yellow","orange"]` | 650000 | `{"value":650,"unit":"kiloohms"}` | the fourth color is not used |
+| Blue and violet and blue | `["blue","violet","blue"]` | 67000000 | `{"value":67,"unit":"megaohms"}` | 67000000 is written as 67 megaohms |
+| Maximum possible value | `["white","white","white"]` | 99000000000 | `{"value":99,"unit":"gigaohms"}` | 99000000000 is written as 99 gigaohms |
+
+In these tests the unit is `ohms` for the numbers 0, 8, 33 and 680, `kiloohms`
+for 2000, 51000, 470000 and 650000, `megaohms` for 67000000, and `gigaohms` for
+99000000000. The `value` is the number divided by 1000, 1000000 or
+1000000000 for kilo, mega and giga.
 
 ## The order of the keys matters
 
@@ -72,15 +80,16 @@ order.
 
 ## What the exercise does not specify
 
-The tests only use three valid color names in the order band 1, band 2,
-band 3 (and one test with a fourth color). The instructions and tests do not
-say what to do for:
+The tests use only valid, lowercase color names, at least three of them, in
+the order band 1, band 2, band 3. The instructions and tests do not say what
+to do for:
 
 - a color name that is not in the list, or the same name in a different case
   (for example `"Orange"`);
 - fewer than three colors;
-- a number such as 6800 that is not a multiple of 1000 but is larger than 1000
-  (should it be `6800 ohms` or `6.8 kiloohms`?). No test asks for it.
+- a number such as 6800 or 1500, which is above 1000 but is not a whole
+  number of thousands. It could be shown as `6800 ohms` or as a fraction of
+  a kiloohm, and no test asks for it.
 
 Your solution does not need to handle these, and you should not add special
 rules for them to pass the tests. If you want your program to be robust, you

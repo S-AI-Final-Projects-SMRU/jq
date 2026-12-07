@@ -16,8 +16,12 @@ It never changes the working tree. All work happens in temporary copies.
   3. "Worked examples" table in .docs/hints.md: for each row, the test
      name, `colors` and output must equal that test's input and expected
      output in the .bats file, and the reference must print the same.
-  4. "Decision table": each named test exists, and each "(N unit)" in it
-     matches that test's expected value and unit.
+  4. "What each test requires" table: it covers EVERY test exactly once; for
+     each row the `colors`, number and output equal that test's input and
+     expected output, and the number is computed from the colors. The
+     sentence listing which numbers get which unit is recomputed from the
+     tests. The hint must not state a prefix rule the tests do not show
+     (no "multiple of", no "only used").
   5. Micro-examples (a ```sh jq command followed by its ```text output) are
      run and compared with the published text. Key order: swapping the keys
      gives an object that is EQUAL as JSON but fails the tests.
@@ -200,24 +204,40 @@ def main():
             worked.append({"test": name, "colors": published_colors, "expected": expected,
                            "published": published_out, "reference_output": out, "number": n})
 
-        # ---- decision table ---------------------------------------------------------
-        decision = []
-        drows = table_rows(section(hints, "Decision table"))
-        check(len(drows) >= 6, f"decision table has {len(drows)} rows")
-        for cond, then, covered in (r[:3] for r in drows):
-            tests_named = [d for d in descriptions if d in covered]
-            check(bool(tests_named) or "two examples above" in covered,
-                  f"decision row covered by a real test: {covered}")
-            for m in re.finditer(r"\((\d+) (\w*ohms)\)", covered):
-                value, unit = int(m[1]), m[2]
-                _, expected = by_name[tests_named[0]]
-                check(expected == {"value": value, "unit": unit},
-                      f"{tests_named[0]}: table says {value} {unit}, test expects {expected}")
-            decision.append({"if": cond, "then": then, "covered_by": covered})
-        for name, want in (("Minimum possible value", {"value": 0, "unit": "ohms"}),
-                           ("First two colors make an invalid octal number", {"value": 8, "unit": "ohms"}),
-                           ("Ignore extra colors", {"value": 650, "unit": "kiloohms"})):
-            check(by_name[name][1] == want, f"{name}: test expects {want}, as the decision table implies")
+        # ---- "What each test requires" table ------------------------------------
+        table = []
+        rows = table_rows(section(hints, "What each test requires"))
+        check(len(rows) == enabled, f"requirements table has {len(rows)} rows, one per enabled test ({enabled})")
+        check(sorted(r[0] for r in rows) == sorted(by_name), "the table covers every test exactly once")
+        for name, colors_cell, number, output_cell, note in (r[:5] for r in rows):
+            test = by_name.get(name)
+            if test is None:
+                check(False, f"table row is a real test: {name}")
+                continue
+            colors, expected = test
+            n = number_of(colors["colors"])
+            check(json.loads(code(colors_cell)) == colors["colors"], f"{name}: colors equal the test input")
+            check(number.strip() == str(n), f"{name}: number {number.strip()} == computed {n}")
+            check(json.loads(code(output_cell)) == expected, f"{name}: output equals the test's expected {expected}")
+            rc, out, err = ref_output(colors["colors"])
+            check(rc == 0 and json.loads(out) == expected, f"{name}: reference prints {out}")
+            table.append({"test": name, "colors": colors["colors"], "number": n, "expected": expected,
+                          "reference_output": out})
+        # The sentence that lists which numbers get which unit.
+        groups = {}
+        for name, (colors, expected) in by_name.items():
+            groups.setdefault(expected["unit"], []).append(number_of(colors["colors"]))
+        for unit, numbers in groups.items():
+            m = re.search(rf"`{unit}`\s+for\s+(?:the numbers\s+)?([\d, and]+?)(?:,\s+`|\.|\s+and\s+`)", hints)
+            listed = sorted(int(x) for x in re.findall(r"\d+", m[1])) if m else None
+            check(listed == sorted(numbers), f"unit sentence: `{unit}` for {sorted(numbers)} (hint lists {listed})")
+        check("multiple of" not in hints and "only used" not in hints,
+              "hint states no prefix rule the tests do not show (no 'multiple of', no 'only used')")
+        check("6800" in section(hints, "What the exercise does not specify"),
+              "6800 appears in the 'does not specify' section")
+        check("6800" not in section(hints, "What each test requires") and "6800" not in section(hints, "Worked examples"),
+              "6800 is not presented as a tested or explained value")
+        decision = table
 
         # ---- micro-examples ---------------------------------------------------------
         examples = []
@@ -252,12 +272,12 @@ def main():
         check(all(len(c) >= 3 and all(x in COLORS for x in c) for c in inputs),
               "no test uses an unknown color, a wrong-case color or fewer than 3 colors")
         check(all(number_of(c) < 1000 or number_of(c) % 1000 == 0 for c in inputs),
-              "no test number is above 1000 without being a multiple of 1000")
+              "no test number is above 1000 without being a whole number of thousands (so 6800-like values are untested)")
         unspecified = []
         for label, colors in (("unknown color", ["pink", "orange", "black"]),
                               ("wrong case", ["Orange", "orange", "black"]),
                               ("fewer than 3 colors", ["orange", "orange"]),
-                              ("6800 (not a multiple of 1000)", ["blue", "grey", "red"])):
+                              ("6800 (not a whole number of thousands)", ["blue", "grey", "red"])):
             rc, out, err = ref_output(colors)
             unspecified.append({"case": label, "colors": colors, "exit": rc, "stdout": out, "stderr": err})
             print(f"      reference on {label}: exit {rc} {out or err}")
@@ -265,7 +285,7 @@ def main():
               "reference prints 6800 ohms for blue-grey-red (the hint calls this unspecified)")
 
     results.update({"executed_cases": len(cases), "passed_cases": passed, "cases": cases,
-                    "worked_examples": worked, "decision_table": decision,
+                    "worked_examples": worked, "requirements_table": decision,
                     "micro_examples": examples, "unspecified_inputs": unspecified})
     return finish(results, len(cases))
 
