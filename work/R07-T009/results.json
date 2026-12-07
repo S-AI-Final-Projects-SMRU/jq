@@ -1,0 +1,121 @@
+{
+  "task": "R07-T009",
+  "tool_versions": {
+    "python": "3.15.2",
+    "jq": "jq-1.8.2",
+    "bash": "5.3.20(1)-release",
+    "bats": "Bats 1.14.0",
+    "ggrep": "ggrep (GNU grep) 3.12"
+  },
+  "tests_toml": {
+    "entries": 25,
+    "enabled": 23
+  },
+  "executed_cases": 23,
+  "runs": {
+    "real_reference": {
+      "expected_exit": 0,
+      "exit": 0,
+      "executed": 23,
+      "passed": 23,
+      "failed": [],
+      "workdir": "/tmp/r07-t009-l1_8q9fd",
+      "workdir_removed": true,
+      "files_unchanged": true
+    },
+    "named_cases_only": {
+      "filter": "word beginning with [aei]$",
+      "exit": 0,
+      "executed": 3,
+      "passed": 3
+    },
+    "failing_reference": {
+      "expected_exit": 1,
+      "exit": 1,
+      "mutation": "+ \"ay\" -> + \"ya\"",
+      "executed": 23,
+      "passed": 0,
+      "failed": [
+        "ay is added to words that start with vowels:word beginning with a",
+        "ay is added to words that start with vowels:word beginning with e",
+        "ay is added to words that start with vowels:word beginning with i",
+        "ay is added to words that start with vowels:word beginning with o",
+        "ay is added to words that start with vowels:word beginning with u",
+        "ay is added to words that start with vowels:word beginning with a vowel and followed by a qu",
+        "first letter and ay are moved to the end of words that start with consonants:word beginning with p",
+        "first letter and ay are moved to the end of words that start with consonants:word beginning with k",
+        "first letter and ay are moved to the end of words that start with consonants:word beginning with x",
+        "first letter and ay are moved to the end of words that start with consonants:word beginning with q without a following u",
+        "first letter and ay are moved to the end of words that start with consonants:word beginning with consonant and vowel containing qu",
+        "some letter clusters are treated like a single consonant:word beginning with ch",
+        "some letter clusters are treated like a single consonant:word beginning with qu",
+        "some letter clusters are treated like a single consonant:word beginning with qu and a preceding consonant",
+        "some letter clusters are treated like a single consonant:word beginning with th",
+        "some letter clusters are treated like a single consonant:word beginning with thr",
+        "some letter clusters are treated like a single consonant:word beginning with sch",
+        "some letter clusters are treated like a single vowel:word beginning with yt",
+        "some letter clusters are treated like a single vowel:word beginning with xr",
+        "position of y in a word determines if it is a consonant or a vowel:y is treated like a consonant at the beginning of a word",
+        "position of y in a word determines if it is a consonant or a vowel:y is treated like a vowel at the end of a consonant cluster",
+        "position of y in a word determines if it is a consonant or a vowel:y as second letter in two letter word",
+        "phrases are translated:a whole phrase"
+      ],
+      "workdir_removed": true
+    },
+    "empty_selection": {
+      "expected_exit": 2,
+      "exit": 2,
+      "filter": "no test has this name",
+      "executed": 0,
+      "error": "zero tests ran",
+      "workdir_removed": true
+    },
+    "interrupted_SIGINT": {
+      "signal": "SIGINT",
+      "exit": 130,
+      "workdir": "/tmp/r07-t009-it8772l_",
+      "bats_started": true,
+      "workdir_removed": true,
+      "leftover_processes": [],
+      "output": [
+        "workdir: /tmp/r07-t009-it8772l_",
+        "interrupted"
+      ]
+    },
+    "interrupted_SIGTERM": {
+      "signal": "SIGTERM",
+      "exit": 143,
+      "workdir": "/tmp/r07-t009-3pku9ueo",
+      "bats_started": true,
+      "workdir_removed": true,
+      "leftover_processes": [],
+      "output": [
+        "workdir: /tmp/r07-t009-3pku9ueo",
+        "terminated"
+      ]
+    }
+  },
+  "learner_file_hashes": {
+    "files": {
+      ".docs/instructions.md": "49c77da5546aab6f95f0adaa7a847da641b2325918cd6d3af5f99dfd56618e5b",
+      ".docs/introduction.md": "215d592a2a5bb66bf521678d712e71e395e9f3375219bf59d69dfe0ba524698a",
+      ".meta/config.json": "cbec76c74328dee7e1815f795f4c1dee6929f3dcb93d21098c86455c1714a105",
+      ".meta/example.jq": "116d0c64a77c39ce6d1c94f8cd4cf7f718bad02820adc82e8d5ee29f528c1515",
+      ".meta/template.j2": "a942b7633e8adb6933c2f92dde77509f9e35d46b9cf9cb15ca94e37a8966dd67",
+      ".meta/tests.toml": "52280021209ab054b4dcb38a942225db963ac7fa14c0c3e832ef5e4e4e41e345",
+      "bats-extra.bash": "9096142dd293f22caaea2a358afcb91edd9f19dd45924fe6d058dc434a80d091",
+      "bats-jq.bash": "debeaf963916751145a320d7d6d01557b1b092341a98299737f33400dd2a7f5d",
+      "pig-latin.jq": "f8200a1bca5047e466c2d01aafa48aae819243453000300dfaad5d7d9d2f0b82",
+      "test-pig-latin.bats": "1681373fa95363d701b00b1114ab661373a2b602a5ea706f4e7d0ea5a0baef1b"
+    },
+    "unchanged_after": {
+      "after validate_one_exercise": true,
+      "after real-reference run": true,
+      "after failing-reference run": true,
+      "after empty-selection run": true,
+      "after SIGINT": true,
+      "after SIGTERM": true
+    }
+  },
+  "failures": []
+}
